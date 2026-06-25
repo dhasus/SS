@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乐行摩托车俱乐部</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050607;
+      --panel: rgba(16, 20, 26, 0.78);
+      --panel-strong: rgba(21, 27, 35, 0.94);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f7f8fb;
+      --muted: #a3adba;
+      --blue: #1c69d4;
+      --cyan: #46b8ff;
+      --silver: #d9e1ea;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 78% 12%, rgba(28, 105, 212, 0.42), transparent 24rem),
+        radial-gradient(circle at 12% 72%, rgba(70, 184, 255, 0.16), transparent 22rem),
+        linear-gradient(135deg, #020304 0%, #0a0d11 48%, #050607 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), transparent);
+    }
+
+    body::after {
+      position: fixed;
+      inset: auto -18% -38% -18%;
+      z-index: -1;
+      height: 52vh;
+      content: "";
+      background: radial-gradient(ellipse at center, rgba(28, 105, 212, 0.24), transparent 64%);
+      filter: blur(16px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 32px 0 116px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(6, 8, 11, 0.68);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+    }
+
+    .logo-mark {
+      position: relative;
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, var(--blue) 0 25%, #f7fbff 25% 50%, var(--blue) 50% 75%, #f7fbff 75% 100%);
+      box-shadow:
+        inset 0 0 0 7px #080b10,
+        0 0 28px rgba(28, 105, 212, 0.42);
+    }
+
+    .logo-mark span {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 50%;
+      background: #050607;
+      color: #ffffff;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .logo-text small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.32em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav a {
+      padding: 11px 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: 180ms ease;
+    }
+
+    .nav a:hover {
+      border-color: rgba(70, 184, 255, 0.4);
+      color: var(--text);
+      background: rgba(28, 105, 212, 0.18);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 42px;
+    }
+
+    .hero-copy {
+      min-height: 560px;
+      padding: 52px;
+      border: 1px solid var(--line);
+      border-radius: 42px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 34%),
+        rgba(10, 13, 18, 0.74);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+      padding: 9px 14px;
+      border: 1px solid rgba(70, 184, 255, 0.34);
+      border-radius: 999px;
+      color: var(--silver);
+      background: rgba(28, 105, 212, 0.12);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+      content: "";
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(90deg, #ffffff, #c9d9eb 42%, #55bbff 88%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-copy p {
+      max-width: 580px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      font-weight: 700;
+      transition: 180ms ease;
+    }
+
+    .button.primary {
+      border-color: rgba(70, 184, 255, 0.55);
+      background: linear-gradient(135deg, var(--blue), #0f8bff);
+      box-shadow: 0 18px 38px rgba(28, 105, 212, 0.38);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 44px rgba(28, 105, 212, 0.24);
+    }
+
+    .bike-card {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(70, 184, 255, 0.24), transparent 22rem),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .bike-card::before {
+      position: absolute;
+      inset: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 34px;
+      content: "";
+    }
+
+    .speed {
+      position: absolute;
+      top: 42px;
+      right: 38px;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: right;
+    }
+
+    .speed strong {
+      display: block;
+      font-size: 54px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .speed span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+    }
+
+    .moto {
+      position: absolute;
+      right: 18px;
+      bottom: 116px;
+      left: 18px;
+      height: 210px;
+    }
+
+    .wheel {
+      position: absolute;
+      bottom: 8px;
+      width: 122px;
+      height: 122px;
+      border: 13px solid #0c1016;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, transparent 0 18px, rgba(255, 255, 255, 0.9) 19px 21px, transparent 22px),
+        conic-gradient(from 20deg, rgba(70, 184, 255, 0.9), rgba(255, 255, 255, 0.12), rgba(70, 184, 255, 0.9));
+      box-shadow:
+        inset 0 0 0 4px rgba(255, 255, 255, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 26px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    .wheel.front {
+      right: 28px;
+    }
+
+    .wheel.back {
+      left: 22px;
+    }
+
+    .bike-body {
+      position: absolute;
+      right: 88px;
+      bottom: 82px;
+      left: 80px;
+      height: 82px;
+      border-radius: 80px 120px 38px 70px;
+      background:
+        linear-gradient(135deg, #f5f8fc 0 9%, #1c69d4 10% 42%, #111821 43% 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+        0 22px 44px rgba(0, 0, 0, 0.4);
+      transform: skewX(-12deg);
+    }
+
+    .bike-body::before {
+      position: absolute;
+      top: -42px;
+      right: 42px;
+      width: 112px;
+      height: 48px;
+      border-radius: 52px 70px 12px 12px;
+      background: linear-gradient(135deg, #202a36, #0a0d12);
+      content: "";
+      transform: skewX(18deg);
+    }
+
+    .bike-body::after {
+      position: absolute;
+      top: 16px;
+      right: -46px;
+      width: 86px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f7fbff, rgba(70, 184, 255, 0.3));
+      box-shadow: 18px 0 26px rgba(70, 184, 255, 0.38);
+      content: "";
+      transform: skewX(16deg);
+    }
+
+    .track-line {
+      position: absolute;
+      right: 34px;
+      bottom: 96px;
+      left: 34px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    }
+
+    .bike-meta {
+      position: absolute;
+      right: 30px;
+      bottom: 30px;
+      left: 30px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .bike-meta div {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.28);
+    }
+
+    .bike-meta span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+    }
+
+    .bike-meta strong {
+      display: block;
+      margin-top: 7px;
+      font-size: 18px;
+    }
+
+    .quick-entries {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .entry-card,
+    .record-panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px);
+    }
+
+    .entry-card {
+      min-height: 190px;
+      padding: 26px;
+      border-radius: 30px;
+      transition: 180ms ease;
+    }
+
+    .entry-card:hover {
+      border-color: rgba(70, 184, 255, 0.48);
+      transform: translateY(-4px);
+      background: rgba(22, 31, 44, 0.88);
+    }
+
+    .entry-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 16px;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--blue), #091b35);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .entry-card h2 {
+      margin: 22px 0 10px;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .entry-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .record-panel {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      margin-top: 28px;
+      padding: 28px;
+      border-radius: 34px;
+    }
+
+    .record-title {
+      padding: 28px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, rgba(28, 105, 212, 0.3), transparent),
+        rgba(255, 255, 255, 0.05);
+    }
+
+    .record-title span {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+    }
+
+    .record-title h2 {
+      margin: 18px 0 12px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .record-title p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .records {
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .record-item {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .record-item time {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .record-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 18px;
+    }
+
+    .record-item span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .distance {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .daily-bar {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1180px, calc(100% - 44px));
+      margin: 0 auto;
+      padding: 16px 18px 16px 24px;
+      border: 1px solid rgba(70, 184, 255, 0.34);
+      border-radius: 26px;
+      background: rgba(3, 5, 8, 0.86);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(20px);
+    }
+
+    .daily-bar span {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+    }
+
+    .daily-bar strong {
+      display: block;
+      margin-top: 2px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .daily-bar em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .daily-pill {
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(28, 105, 212, 0.9), rgba(70, 184, 255, 0.7));
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 920px) {
+      .topbar,
+      .hero,
+      .record-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .hero-copy,
+      .bike-card {
+        min-height: auto;
+      }
+
+      .bike-card {
+        height: 520px;
+      }
+
+      .quick-entries {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 14px;
+      }
+
+      .topbar,
+      .hero-copy,
+      .record-panel {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .hero {
+        margin-top: 18px;
+      }
+
+      .hero-copy p {
+        font-size: 16px;
+      }
+
+      .bike-card {
+        height: 430px;
+        border-radius: 28px;
+      }
+
+      .moto {
+        right: -22px;
+        left: -20px;
+        transform: scale(0.82);
+      }
+
+      .bike-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .record-item {
+        grid-template-columns: 1fr;
+      }
+
+      .daily-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="logo" href="#" aria-label="乐行摩托车俱乐部首页">
+        <span class="logo-mark" aria-hidden="true"><span>乐</span></span>
+        <span class="logo-text">
+          <strong>乐行</strong>
+          <small>MOTO CLUB</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主要入口">
+        <a href="#members">成员入口</a>
+        <a href="#events">活动入口</a>
+        <a href="#records">骑行记录</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">premium riders collective</p>
+        <h1 id="hero-title">黑夜出发，<span>向自由巡航。</span></h1>
+        <p>
+          乐行摩托车俱乐部为城市骑士打造专属首页，集合成员、活动与骑行轨迹。
+          深黑座舱质感搭配蓝白性能光效，让每一次启程都更有仪式感。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#members">进入俱乐部</a>
+          <a class="button" href="#records">查看骑行记录</a>
+        </div>
+      </div>
+
+      <aside class="bike-card" aria-label="今日骑行状态">
+        <div class="speed">
+          <strong>128</strong>
+          <span>KM/H CRUISE</span>
+        </div>
+        <div class="moto" aria-hidden="true">
+          <div class="track-line"></div>
+          <div class="wheel back"></div>
+          <div class="wheel front"></div>
+          <div class="bike-body"></div>
+        </div>
+        <div class="bike-meta">
+          <div>
+            <span>MODE</span>
+            <strong>Road</strong>
+          </div>
+          <div>
+            <span>TEAM</span>
+            <strong>26 人</strong>
+          </div>
+          <div>
+            <span>NEXT</span>
+            <strong>周末山线</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="quick-entries" aria-label="俱乐部入口">
+      <a id="members" class="entry-card" href="#">
+        <span class="entry-icon">M</span>
+        <h2>成员入口</h2>
+        <p>查看车友档案、车辆信息、组队状态和俱乐部荣誉。</p>
+      </a>
+      <a id="events" class="entry-card" href="#">
+        <span class="entry-icon">A</span>
+        <h2>活动入口</h2>
+        <p>报名夜骑、山线巡航、长途穿越和安全训练。</p>
+      </a>
+      <a class="entry-card" href="#records">
+        <span class="entry-icon">R</span>
+        <h2>骑行记录</h2>
+        <p>沉淀路线、里程、平均速度与每次出发的高光瞬间。</p>
+      </a>
+    </section>
+
+    <section id="records" class="record-panel" aria-labelledby="records-title">
+      <div class="record-title">
+        <span>RIDE LOG</span>
+        <h2 id="records-title">最近骑行记录</h2>
+        <p>用清晰的数据记录团队节奏，让下一次集合更高效，也更值得期待。</p>
+      </div>
+      <div class="records">
+        <article class="record-item">
+          <time datetime="2026-06-25">今日</time>
+          <div>
+            <strong>滨江夜巡</strong>
+            <span>城市快速路 · 平均 72 km/h</span>
+          </div>
+          <div class="distance">86 km</div>
+        </article>
+        <article class="record-item">
+          <time datetime="2026-06-22">06/22</time>
+          <div>
+            <strong>北山弯道练习</strong>
+            <span>山线 · 12 名成员参与</span>
+          </div>
+          <div class="distance">142 km</div>
+        </article>
+        <article class="record-item">
+          <time datetime="2026-06-18">06/18</time>
+          <div>
+            <strong>海岸长途拉练</strong>
+            <span>省道 · 补给 2 次</span>
+          </div>
+          <div class="distance">268 km</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="daily-bar" aria-label="今日骑行公里数">
+    <div>
+      <span>今日骑行公里数</span>
+      <strong>86 <em>KM</em></strong>
+    </div>
+    <div class="daily-pill">保持队形 · 安全返航</div>
+  </aside>
+</body>
+</html>

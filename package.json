@@ -1,0 +1,25 @@
+{
+  "name": "lexing-moto-club-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一个黑色高级感、BMW 风格灵感的摩托车俱乐部静态首页。",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhasus/SS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dhasus/SS/issues"
+  },
+  "homepage": "https://github.com/dhasus/SS#readme",
+  "devDependencies": {
+    "vite": "^8.1.0"
+  }
+}
